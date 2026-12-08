@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartClass AI - DD PPLG Kelas X</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5', // indigo-600
+                        secondary: '#f8fafc', // slate-50
+                        accent: '#6366f1', // indigo-500
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Markdown Styles for AI Response */
+        .prose pre {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+        .prose code {
+            font-family: monospace;
+            background-color: #f1f5f9;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+            color: #ef4444;
+        }
+        .prose pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        .prose ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .prose ol { list-style-type: decimal; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .prose p { margin-bottom: 0.75rem; }
+        .prose p:last-child { margin-bottom: 0; }
+        .prose strong { font-weight: 600; color: #1e293b; }
+    </style>
+</head>
+<body class="bg-secondary text-slate-800 font-sans h-screen flex overflow-hidden">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-20 hidden md:hidden transition-opacity"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-72 bg-white border-r border-slate-200 flex flex-col z-30 shadow-2xl md:shadow-sm transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
+        <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-500/30">
+                    S
+                </div>
+                <h1 class="text-xl font-bold text-slate-800 tracking-tight">SmartClass<span class="text-primary">AI</span></h1>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-slate-600 p-1">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        
+        <div class="p-4 flex-1 overflow-y-auto">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-4 px-2">Materi DD PPLG Kelas X</p>
+            <nav class="space-y-1.5">
+                <button onclick="loadContent('prosesBisnis')" id="nav-prosesBisnis" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-indigo-50 hover:text-primary transition-colors text-left">
+                    <div class="w-6 flex justify-center"><i class="fa-solid fa-briefcase text-slate-400"></i></div>
+                    <span class="flex-1">Modul 1: Proses Bisnis PPLG</span>
+                </button>
+                <button onclick="loadContent('teknologi')" id="nav-teknologi" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-indigo-50 hover:text-primary transition-colors text-left">
+                    <div class="w-6 flex justify-center"><i class="fa-solid fa-microchip text-slate-400"></i></div>
+                    <span class="flex-1">Modul 2: Perkembangan Teknologi</span>
+                </button>
+                <button onclick="loadContent('profesi')" id="nav-profesi" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-indigo-50 hover:text-primary transition-colors text-left">
+                    <div class="w-6 flex justify-center"><i class="fa-solid fa-user-astronaut text-slate-400"></i></div>
+                    <span class="flex-1">Modul 3: Profesi & Kewirausahaan</span>
+                </button>
+                <button onclick="loadContent('algoritma')" id="nav-algoritma" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-indigo-50 hover:text-primary transition-colors text-left">
+                    <div class="w-6 flex justify-center"><i class="fa-solid fa-network-wired text-slate-400"></i></div>
+                    <span class="flex-1">Modul 4: Algoritma & Pemrograman</span>
+                </button>
+                <button onclick="loadContent('k3lh')" id="nav-k3lh" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-indigo-50 hover:text-primary transition-colors text-left">
+                    <div class="w-6 flex justify-center"><i class="fa-solid fa-shield-halved text-slate-400"></i></div>
+                    <span class="flex-1">Modul 5: K3LH di PPLG</span>
+                </button>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-slate-200">
+            <div class="flex items-center gap-3">
+                <img src="https://placehold.co/40x40/4f46e5/ffffff?text=X" alt="Student" class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                <div>
+                    <p class="text-sm font-medium text-slate-700">Siswa Kelas X</p>
+                    <p class="text-xs text-slate-500">SMK - DD PPLG</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <header class="bg-white border-b border-slate-200 h-16 flex items-center px-4 md:px-6 justify-between shrink-0">
+            <div class="flex items-center gap-3 md:gap-4 min-w-0">
+                <button onclick="toggleSidebar()" class="md:hidden text-slate-500 hover:text-slate-800 p-1.5 rounded-lg hover:bg-slate-100 transition-colors shrink-0">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h2 id="content-title" class="text-base md:text-lg font-semibold text-slate-800 truncate">Materi DD PPLG</h2>
+            </div>
+            
+            <button onclick="toggleChat()" class="md:hidden flex items-center gap-2 bg-indigo-100 text-primary px-3 py-1.5 rounded-lg text-sm font-medium shrink-0 ml-2">
+                <i class="fa-solid fa-robot"></i> Agen AI
+            </button>
+        </header>
+        
+        <div class="flex-1 overflow-y-auto p-5 md:p-10" id="main-content">
+            <!-- Dynamic Module Content gets injected here -->
+        </div>
+    </main>
+
+    <!-- Multi-Agent AI & Bot Panel -->
+    <aside id="chat-panel" class="w-full md:w-[400px] bg-white border-l border-slate-200 flex flex-col shadow-[0_0_40px_rgba(0,0,0,0.05)] z-20 fixed md:relative inset-y-0 right-0 h-full transform transition-transform duration-300 translate-x-full md:translate-x-0 shrink-0">
+        <!-- Dynamic Agent Header -->
+        <div id="agent-header" class="p-4 bg-indigo-600 text-white flex items-center justify-between shrink-0 transition-colors duration-300">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                        <i id="agent-icon" class="fa-solid fa-graduation-cap text-white text-lg"></i>
+                    </div>
+                    <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 border-2 border-white rounded-full"></div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 id="agent-name" class="font-semibold text-sm">Tutor Mentor AI</h3>
+                        <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-medium uppercase tracking-wider">Aktif</span>
+                    </div>
+                    <p id="agent-role" class="text-xs text-white/80">Agen Pembimbing Socratic</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <button onclick="resetCurrentAgent()" title="Mulai Ulang Sesi Agen" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-rotate-right text-sm"></i>
+                </button>
+                <button onclick="toggleChat()" class="md:hidden text-white/80 hover:text-white p-1.5">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Agent & Bot Switcher Bar -->
+        <div class="bg-slate-100/80 border-b border-slate-200 p-2 shrink-0">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-1 mb-1.5">Pilih Agen AI / Bot Spesialis:</p>
+            <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="switchAgent('tutor')" id="tab-tutor" class="agent-tab flex flex-col items-center justify-center p-2 rounded-lg text-xs font-medium bg-white text-indigo-600 shadow-sm border border-indigo-200 transition-all">
+                    <i class="fa-solid fa-graduation-cap text-sm mb-1"></i>
+                    <span class="truncate w-full text-center text-[11px]">Tutor</span>
+                </button>
+                <button onclick="switchAgent('algobot')" id="tab-algobot" class="agent-tab flex flex-col items-center justify-center p-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-white/60 border border-transparent transition-all">
+                    <i class="fa-solid fa-terminal text-sm mb-1"></i>
+                    <span class="truncate w-full text-center text-[11px]">AlgoBot</span>
+                </button>
+                <button onclick="switchAgent('quizbot')" id="tab-quizbot" class="agent-tab flex flex-col items-center justify-center p-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-white/60 border border-transparent transition-all">
+                    <i class="fa-solid fa-trophy text-sm mb-1"></i>
+                    <span class="truncate w-full text-center text-[11px]">QuizBot</span>
+                </button>
+                <button onclick="switchAgent('advisor')" id="tab-advisor" class="agent-tab flex flex-col items-center justify-center p-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-white/60 border border-transparent transition-all">
+                    <i class="fa-solid fa-rocket text-sm mb-1"></i>
+                    <span class="truncate w-full text-center text-[11px]">Karier</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
+            <!-- Rendered dynamically per active Agent/Bot -->
+        </div>
+
+        <!-- Quick Bot Commands / Prompt Chips -->
+        <div id="quick-prompts" class="px-3 py-2 bg-slate-50 border-t border-slate-100 flex gap-1.5 overflow-x-auto shrink-0">
+            <!-- Quick action chips injected dynamically -->
+        </div>
+
+        <!-- Chat Input -->
+        <div class="p-3 bg-white border-t border-slate-200 shrink-0">
+            <div class="relative flex items-end gap-2">
+                <textarea id="chat-input" rows="1" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl focus:ring-2 focus:ring-primary focus:border-primary block p-3 pr-10 resize-none overflow-hidden transition-all" placeholder="Kirim pesan ke Agen AI..." oninput="this.style.height = '';this.style.height = Math.min(this.scrollHeight, 120) + 'px'"></textarea>
+                <button id="send-btn" onclick="sendMessage()" class="absolute right-2 bottom-2 p-1.5 text-primary hover:bg-indigo-50 rounded-lg transition-colors flex items-center justify-center">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        // --- COURSE MODULES DATA (DD PPLG KELAS X) ---
+        const courseData = {
+            prosesBisnis: {
+                title: "Modul 1: Proses Bisnis di Bidang PPLG",
+                html: `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-6 md:p-8 text-white shadow-lg">
+                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">Elemen 1 • Kurikulum Merdeka</span>
+                            <h1 class="text-2xl md:text-3xl font-bold mb-2">Proses Bisnis Pengembangan Perangkat Lunak & Gim</h1>
+                            <p class="text-indigo-100 text-sm md:text-base">Memahami bagaimana sebuah ide aplikasi atau gim direncanakan, dirancang, dibangun, hingga siap digunakan oleh pengguna.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-arrows-spin text-indigo-600"></i> Siklus Hidup Pengembangan Perangkat Lunak (SDLC)
+                            </h2>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Dalam industri PPLG, pembuatan perangkat lunak tidak langsung menulis kode, melainkan mengikuti tahapan terstruktur yang disebut <strong>SDLC (Software Development Life Cycle)</strong>:
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs font-bold text-indigo-600">01. PLANNING & ANALYSIS</span>
+                                    <h3 class="font-semibold text-slate-800 mt-1">Analisis Kebutuhan</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Menggali masalah klien, menentukan fitur utama, target pengguna, dan estimasi waktu.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs font-bold text-indigo-600">02. UI/UX & ARCHITECTURE</span>
+                                    <h3 class="font-semibold text-slate-800 mt-1">Perancangan Sistem</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Membuat wireframe, desain antarmuka (Figma), struktur database (ERD), dan alur sistem.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs font-bold text-indigo-600">03. IMPLEMENTATION</span>
+                                    <h3 class="font-semibold text-slate-800 mt-1">Pengkodean (Coding)</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Developer menerjemahkan desain menjadi kode program (Frontend, Backend, maupun Game Engine).</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs font-bold text-indigo-600">04. TESTING & MAINTENANCE</span>
+                                    <h3 class="font-semibold text-slate-800 mt-1">Pengujian & Pemeliharaan</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Mencari bug (Quality Assurance), merilis aplikasi ke publik, dan melakukan pembaruan berkala.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-semibold text-indigo-900 text-sm">Butuh Simulasi Alur Kerja Tim IT?</h3>
+                                <p class="text-xs text-indigo-700 mt-0.5">Diskusikan perbedaan metode Waterfall dan Agile Scrum bersama Tutor AI.</p>
+                            </div>
+                            <button onclick="askAboutCurrentModule('Jelaskan perbedaan metode Waterfall dan Agile Scrum dalam SDLC dengan analogi sederhana!')" class="shrink-0 bg-primary hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+                                <i class="fa-solid fa-sparkles mr-1.5"></i> Tanya Tutor AI
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            teknologi: {
+                title: "Modul 2: Perkembangan Teknologi PPLG",
+                html: `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-gradient-to-r from-cyan-600 to-indigo-600 rounded-2xl p-6 md:p-8 text-white shadow-lg">
+                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">Elemen 2 • Kurikulum Merdeka</span>
+                            <h1 class="text-2xl md:text-3xl font-bold mb-2">Perkembangan Teknologi & Isu Global PPLG</h1>
+                            <p class="text-cyan-100 text-sm md:text-base">Mengenal tren teknologi modern mulai dari Cloud Computing, Kecerdasan Buatan (AI), IoT, hingga mesin gim generasi terbaru.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-800">4 Pilar Teknologi Modern di Industri Perangkat Lunak</h2>
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors">
+                                    <h3 class="font-semibold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-cloud text-sky-500"></i> 1. Cloud Computing (Komputasi Awan)
+                                    </h3>
+                                    <p class="text-xs text-slate-600 mt-1">Penyimpanan data dan menjalankan aplikasi melalui server internet (AWS, Google Cloud, Azure) tanpa harus membeli server fisik sendiri.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors">
+                                    <h3 class="font-semibold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-brain text-purple-500"></i> 2. Artificial Intelligence (AI) & Machine Learning
+                                    </h3>
+                                    <p class="text-xs text-slate-600 mt-1">Integrasi model cerdas seperti chatbot edukasi, sistem rekomendasi, pengenalan wajah, dan NPC cerdas pada gim modern.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors">
+                                    <h3 class="font-semibold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-wifi text-emerald-500"></i> 3. Internet of Things (IoT)
+                                    </h3>
+                                    <p class="text-xs text-slate-600 mt-1">Perangkat fisik (sensor suhu, lampu pintar, absensi RFID) yang terhubung ke internet dan dikontrol lewat aplikasi mobile/web.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors">
+                                    <h3 class="font-semibold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-gamepad text-amber-500"></i> 4. Modern Game Engine & AR/VR
+                                    </h3>
+                                    <p class="text-xs text-slate-600 mt-1">Pemanfaatan Unity, Godot, dan Unreal Engine untuk membangun gim lintas platform serta simulasi Virtual Reality.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-semibold text-indigo-900 text-sm">Uji Pemahaman Teknologi Modern</h3>
+                                <p class="text-xs text-indigo-700 mt-0.5">Minta Quiz Master Agent memberikan studi kasus penerapan IoT dan Cloud.</p>
+                            </div>
+                            <button onclick="askAboutCurrentModule('Berikan 1 contoh studi kasus bagaimana Cloud Computing dan IoT bekerja sama dalam kehidupan sekolah!', 'tutor')" class="shrink-0 bg-primary hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+                                <i class="fa-solid fa-lightbulb mr-1.5"></i> Lihat Studi Kasus
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            profesi: {
+                title: "Modul 3: Profesi & Kewirausahaan PPLG",
+                html: `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl p-6 md:p-8 text-white shadow-lg">
+                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">Elemen 3 • Kurikulum Merdeka</span>
+                            <h1 class="text-2xl md:text-3xl font-bold mb-2">Profesi & Technopreneurship di Bidang PPLG</h1>
+                            <p class="text-purple-100 text-sm md:text-base">Mengenal berbagai peran karier di industri digital serta peluang membangun usaha rintisan (startup) sejak bangku SMK.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-800">Ragam Profesi Populer Lulusan PPLG</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-100">
+                                    <div class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center mb-2">
+                                        <i class="fa-solid fa-code text-xs"></i>
+                                    </div>
+                                    <h3 class="font-bold text-slate-800 text-sm">Web & Mobile Dev</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Membangun tampilan (Frontend) serta logika server & database (Backend) aplikasi.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-2">
+                                        <i class="fa-solid fa-pen-nib text-xs"></i>
+                                    </div>
+                                    <h3 class="font-bold text-slate-800 text-sm">UI/UX Designer</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Merancang pengalaman pengguna yang nyaman dan tampilan antarmuka yang estetis.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center mb-2">
+                                        <i class="fa-solid fa-chess-knight text-xs"></i>
+                                    </div>
+                                    <h3 class="font-bold text-slate-800 text-sm">Game Developer</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Mengembangkan mekanik permainan, fisika gim, level design, hingga publikasi gim.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-50 border border-purple-100 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-semibold text-purple-900 text-sm">Konsultasi Karier & Ide Technopreneur</h3>
+                                <p class="text-xs text-purple-700 mt-0.5">Tanyakan roadmap belajar dan ide portofolio kepada Tech Career Agent.</p>
+                            </div>
+                            <button onclick="askAboutCurrentModule('Saya siswa kelas X PPLG. Bagaimana cara memulai membangun portofolio sejak sekarang?', 'advisor')" class="shrink-0 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+                                <i class="fa-solid fa-rocket mr-1.5"></i> Tanya Career Agent
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            algoritma: {
+                title: "Modul 4: Algoritma & Pemrograman Dasar",
+                html: `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-6 md:p-8 text-white shadow-lg">
+                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">Elemen Inti • DD PPLG Kelas X</span>
+                            <h1 class="text-2xl md:text-3xl font-bold mb-2">Algoritma, Flowchart & Pemrograman Dasar</h1>
+                            <p class="text-emerald-100 text-sm md:text-base">Fondasi utama berpikir komputasional: menyusun langkah logis yang sistematis sebelum menulis kode dalam bahasa pemrograman apa pun.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-800">1. Konsep Input → Proses → Output (IPO)</h2>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Setiap program komputer pada dasarnya bekerja dengan tiga tahapan utama: menerima masukan (<strong>Input</strong>), mengolah data berdasarkan aturan logika (<strong>Proses</strong>), dan menampilkan hasil (<strong>Output</strong>).
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center pt-2">
+                                <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                                    <div class="font-bold text-sky-700 text-xs sm:text-sm">INPUT</div>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1">Alas & Tinggi Segitiga</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                                    <div class="font-bold text-amber-700 text-xs sm:text-sm">PROSES</div>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1">Luas = 0.5 × Alas × Tinggi</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                                    <div class="font-bold text-emerald-700 text-xs sm:text-sm">OUTPUT</div>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1">Tampilkan Nilai Luas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-800">2. Contoh Pseudocode & Struktur Percabangan</h2>
+                            <p class="text-sm text-slate-600">
+                                <strong>Pseudocode</strong> adalah cara menuliskan algoritma menyerupai bahasa pemrograman namun mudah dibaca manusia:
+                            </p>
+                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto font-mono leading-relaxed"><code>PROGRAM CekKelulusanPraktikum
+DEKLARASI
+    nilai : integer
+ALGORITMA
+    INPUT(nilai)
+    IF nilai >= 75 THEN
+        OUTPUT("Selamat, Kamu Kompeten!")
+    ELSE
+        OUTPUT("Perlu Remedial & Latihan Lagi")
+    ENDIF
+ENDPROGRAM</code></pre>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-semibold text-emerald-900 text-sm">Uji Logika Pseudocode Kamu!</h3>
+                                <p class="text-xs text-emerald-700 mt-0.5">Kirim rancangan pseudocode ke <strong>AlgoBot</strong> untuk dicek alur logikanya.</p>
+                            </div>
+                            <button onclick="askAboutCurrentModule('Tolong berikan 1 latihan membuat pseudocode sederhana menggunakan percabangan IF-ELSE untuk siswa kelas X!', 'algobot')" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+                                <i class="fa-solid fa-terminal mr-1.5"></i> Latihan di AlgoBot
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            k3lh: {
+                title: "Modul 5: K3LH & Budaya Kerja Industri",
+                html: `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-gradient-to-r from-amber-600 to-orange-600 rounded-2xl p-6 md:p-8 text-white shadow-lg">
+                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">Elemen 5 • Kurikulum Merdeka</span>
+                            <h1 class="text-2xl md:text-3xl font-bold mb-2">K3LH & Budaya Kerja Industri (5R) di Lab PPLG</h1>
+                            <p class="text-amber-100 text-sm md:text-base">Menerapkan Keselamatan, Kesehatan Kerja, Lingkungan Hidup, ergonomi depan komputer, serta budaya kerja 5R.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-800">Ergonomi Kerja & Pencegahan Cedera Programmer</h2>
+                            <ul class="space-y-2.5 text-sm text-slate-600">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i>
+                                    <span><strong>Posisi Layar Monitor:</strong> Sejajar dengan pandangan mata (jarak ± 50–70 cm) untuk mencegah nyeri leher dan kelelahan mata.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i>
+                                    <span><strong>Aturan 20-20-20:</strong> Setiap 20 menit menatap layar, alihkan pandangan ke objek sejauh 20 kaki (± 6 meter) selama 20 detik.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i>
+                                    <span><strong>Manajemen Kabel & Listrik:</strong> Pastikan tidak ada kabel terkelupas atau minuman di dekat perangkat komputer laboratorium.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-semibold text-amber-900 text-sm">Kuis Singkat K3LH & Budaya 5R</h3>
+                                <p class="text-xs text-amber-700 mt-0.5">Uji pemahamanmu seputar prinsip Ringkas, Rapi, Resik, Rawat, Rajin.</p>
+                            </div>
+                            <button onclick="askAboutCurrentModule('Mulai kuis 1 soal pilihan ganda tentang K3LH dan budaya 5R di laboratorium komputer!', 'quizbot')" class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+                                <i class="fa-solid fa-trophy mr-1.5"></i> Mulai Kuis K3LH
+                            </button>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // --- NAVIGATION & DRAWER LOGIC ---
+        let currentSubject = 'algoritma';
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isHidden = sidebar.classList.contains('-translate-x-full');
+
+            if (isHidden) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleChat() {
+            const chatPanel = document.getElementById('chat-panel');
+            chatPanel.classList.toggle('translate-x-full');
+        }
+
+        function loadContent(subject) {
+            if (!courseData[subject]) return;
+            currentSubject = subject;
+
+            document.getElementById('content-title').innerText = courseData[subject].title;
+            document.getElementById('main-content').innerHTML = courseData[subject].html;
+            document.getElementById('main-content').scrollTop = 0;
+
+            // Update active state on sidebar buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'text-primary', 'font-semibold');
+                btn.classList.add('text-slate-600', 'font-medium');
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('text-primary');
+                    icon.classList.add('text-slate-400');
+                }
+            });
+
+            const activeBtn = document.getElementById(`nav-${subject}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'font-medium');
+                activeBtn.classList.add('bg-indigo-50', 'text-primary', 'font-semibold');
+                const activeIcon = activeBtn.querySelector('i');
+                if (activeIcon) {
+                    activeIcon.classList.remove('text-slate-400');
+                    activeIcon.classList.add('text-primary');
+                }
+            }
+
+            // Close mobile sidebar after selecting a module
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth < 768 && !sidebar.classList.contains('-translate-x-full')) {
+                toggleSidebar();
+            }
+        }
+
+        function askAboutCurrentModule(promptText, targetAgent = null) {
+            if (targetAgent && aiAgents[targetAgent]) {
+                switchAgent(targetAgent);
+            }
+            const chatPanel = document.getElementById('chat-panel');
+            if (window.innerWidth < 768 && chatPanel.classList.contains('translate-x-full')) {
+                toggleChat();
+            }
+            triggerQuickPrompt(promptText);
+        }
+
+        // --- MULTI-AGENT AI & BOT SYSTEM (GEMINI API) ---
+        const apiKey = ""; 
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const aiAgents = {
+            tutor: {
+                name: "Tutor Mentor AI",
+                role: "Agen Pembimbing Socratic",
+                icon: "fa-graduation-cap",
+                headerBg: "bg-indigo-600",
+                avatarBg: "bg-indigo-600",
+                activeTabClass: "bg-white text-indigo-600 shadow-sm border-indigo-200",
+                placeholder: "Tanyakan konsep materi DD PPLG...",
+                greeting: "Halo sobat PPLG Kelas X! 👋 Saya **Tutor Mentor AI**. Bingung dengan konsep materi yang sedang kamu buka? Tanyakan saja, saya akan membimbingmu dengan analogi seru dan langkah demi langkah!",
+                quickPrompts: [
+                    "Jelaskan modul ini pakai analogi",
+                    "Apa poin terpenting di materi ini?",
+                    "Contoh kasus di kehidupan sehari-hari"
+                ],
+                systemPrompt: `Anda adalah "Tutor Mentor AI", agen pembimbing cerdas khusus mata pelajaran Dasar-Dasar PPLG Kelas X SMK.
+Gunakan metode Socrates: jangan langsung memberikan jawaban instan untuk tugas, melainkan berikan analogi kehidupan sehari-hari, petunjuk bertahap, dan pertanyaan pancingan. Gunakan bahasa Indonesia yang ramah, memotivasi, dan format Markdown.`
+            },
+            algobot: {
+                name: "Algo & Code Bot",
+                role: "Bot Pemeriksa Logika & Pseudocode",
+                icon: "fa-terminal",
+                headerBg: "bg-emerald-600",
+                avatarBg: "bg-emerald-600",
+                activeTabClass: "bg-white text-emerald-600 shadow-sm border-emerald-200",
+                placeholder: "Tempel pseudocode atau logika programmu...",
+                greeting: "Beep boop! 🤖 Saya **Algo & Code Bot**. Kirimkan rancangan *pseudocode*, urutan *flowchart*, atau logika programmu di sini. Saya akan mengecek alur **Input → Proses → Output** dan membantu menemukan celah logikanya!",
+                quickPrompts: [
+                    "Cek pseudocode luas segitiga",
+                    "Latihan logika percabangan IF-ELSE",
+                    "Ubah langkah ke simbol Flowchart"
+                ],
+                systemPrompt: `Anda adalah "Algo & Code Bot", bot spesialis pengecekan algoritma, flowchart, dan pseudocode untuk siswa kelas X SMK PPLG.
+Tugas Anda:
+1. Menganalisis struktur algoritma (Input, Proses, Output) dan simbol flowchart (Oval, Jajargenjang, Persegi Panjang, Belah Ketupat).
+2. Jika siswa mengirim pseudocode/logika, evaluasi kebenarannya secara sistematis, tunjukkan potensi bug logika dengan ramah, dan berikan contoh perbaikan dalam blok kode pseudocode yang rapi.`
+            },
+            quizbot: {
+                name: "Quiz Master Agent",
+                role: "Agen Kuis & Evaluasi Otomatis",
+                icon: "fa-trophy",
+                headerBg: "bg-amber-600",
+                avatarBg: "bg-amber-600",
+                activeTabClass: "bg-white text-amber-600 shadow-sm border-amber-200",
+                placeholder: "Ketik jawabanmu atau ketik 'Mulai Kuis'...",
+                greeting: "Siap uji kemampuanmu? 🎯 Saya **Quiz Master Agent**. Saya akan membuatkan soal latihan interaktif **1 per 1** sesuai modul yang sedang kamu buka sekarang. Klik tombol di bawah atau ketik **Mulai Kuis**!",
+                quickPrompts: [
+                    "Mulai kuis 1 soal dari modul ini",
+                    "Berikan studi kasus pemecahan masalah",
+                    "Soal tantangan logika tingkat lanjut"
+                ],
+                systemPrompt: `Anda adalah "Quiz Master Agent", agen evaluator interaktif untuk siswa kelas X SMK PPLG.
+Aturan ketat:
+1. Berikan HANYA SATU (1) pertanyaan pilihan ganda (A, B, C, D) atau studi kasus singkat pada satu waktu berdasarkan modul aktif siswa.
+2. Tunggu siswa menjawab sebelum memberikan kunci jawaban.
+3. Setelah siswa menjawab, beri penilaian (Benar/Kurang Tepat), jelaskan alasannya secara ringkas, beri skor/apresiasi, lalu tawarkan pertanyaan berikutnya.`
+            },
+            advisor: {
+                name: "Tech Career Agent",
+                role: "Agen Profesi & Technopreneur",
+                icon: "fa-rocket",
+                headerBg: "bg-purple-600",
+                avatarBg: "bg-purple-600",
+                activeTabClass: "bg-white text-purple-600 shadow-sm border-purple-200",
+                placeholder: "Tanya soal profesi IT atau ide startup...",
+                greeting: "Halo calon developer & founder! 🚀 Saya **Tech Career Agent**. Penasaran soal prospek karier PPLG, cara bangun portofolio sejak kelas X, atau ingin simulasi ide *technopreneur*? Ayo diskusikan!",
+                quickPrompts: [
+                    "Prospek kerja lulusan PPLG apa saja?",
+                    "Ide proyek aplikasi untuk siswa kelas X",
+                    "Simulasi peran dalam tim SDLC"
+                ],
+                systemPrompt: `Anda adalah "Tech Career Agent", konsultan karier IT dan technopreneurship untuk siswa kelas X SMK PPLG.
+Bantu siswa memahami peran industri (Frontend, Backend, Fullstack, UI/UX Designer, Game Developer, QA Engineer), alur kerja SDLC, dan cara merancang ide bisnis digital (technopreneur) yang realistis untuk pelajar SMK.`
+            }
+        };
+
+        let currentAgentKey = 'tutor';
+        const agentHistories = {
+            tutor: [],
+            algobot: [],
+            quizbot: [],
+            advisor: []
+        };
+
+        function switchAgent(agentKey) {
+            if (!aiAgents[agentKey]) return;
+            currentAgentKey = agentKey;
+            const agent = aiAgents[agentKey];
+
+            // Update Header UI
+            const header = document.getElementById('agent-header');
+            header.className = `p-4 ${agent.headerBg} text-white flex items-center justify-between shrink-0 transition-colors duration-300`;
+            document.getElementById('agent-icon').className = `fa-solid ${agent.icon} text-white text-lg`;
+            document.getElementById('agent-name').innerText = agent.name;
+            document.getElementById('agent-role').innerText = agent.role;
+            document.getElementById('chat-input').placeholder = agent.placeholder;
+
+            // Update Tab Styles
+            document.querySelectorAll('.agent-tab').forEach(tab => {
+                tab.className = "agent-tab flex flex-col items-center justify-center p-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-white/60 border border-transparent transition-all";
+            });
+            const activeTab = document.getElementById(`tab-${agentKey}`);
+            if (activeTab) {
+                activeTab.className = `agent-tab flex flex-col items-center justify-center p-2 rounded-lg text-xs font-semibold border transition-all ${agent.activeTabClass}`;
+            }
+
+            // Render Quick Prompt Chips
+            const quickContainer = document.getElementById('quick-prompts');
+            quickContainer.innerHTML = agent.quickPrompts.map(prompt => `
+                <button onclick="triggerQuickPrompt('${prompt.replace(/'/g, "\\'")}')" class="shrink-0 text-[11px] bg-white hover:bg-indigo-50 text-slate-600 hover:text-primary border border-slate-200 px-2.5 py-1 rounded-full transition-colors shadow-2xs">
+                    ${prompt}
+                </button>
+            `).join('');
+
+            // Re-render Chat Messages for Selected Agent
+            renderAgentChat();
+        }
+
+        function renderAgentChat() {
+            const chatContainer = document.getElementById('chat-messages');
+            const agent = aiAgents[currentAgentKey];
+            const history = agentHistories[currentAgentKey];
+
+            chatContainer.innerHTML = '';
+            // Always show agent greeting first
+            appendMessage(agent.greeting, 'model', true, false);
+
+            // Render existing conversation for this agent
+            history.forEach(item => {
+                const text = item.parts?.[0]?.text || '';
+                if (item.role === 'user') {
+                    appendMessage(text, 'user', false, false);
+                } else if (item.role === 'model') {
+                    appendMessage(text, 'model', true, false);
+                }
+            });
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function resetCurrentAgent() {
+            agentHistories[currentAgentKey] = [];
+            renderAgentChat();
+        }
+
+        function triggerQuickPrompt(promptText) {
+            const inputEl = document.getElementById('chat-input');
+            inputEl.value = promptText;
+            sendMessage();
+        }
+
+        async function fetchWithRetry(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                const response = await fetch(url, options);
+                if (response.ok) return response;
+                if (response.status === 429 || response.status >= 500) {
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                    continue;
+                }
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            throw new Error("Max retries reached");
+        }
+
+        async function sendMessage() {
+            const inputEl = document.getElementById('chat-input');
+            const messageText = inputEl.value.trim();
+            if (!messageText) return;
+
+            const activeAgentKey = currentAgentKey;
+            const agent = aiAgents[activeAgentKey];
+            const history = agentHistories[activeAgentKey];
+
+            appendMessage(messageText, 'user');
+            inputEl.value = '';
+            inputEl.style.height = 'auto'; 
+            
+            const loadingId = appendLoadingIndicator();
+            history.push({ role: "user", parts: [{ text: messageText }] });
+
+            // Inject active module context so every Agent/Bot knows what the student is studying
+            const moduleTitle = courseData[currentSubject]?.title || "Umum DD PPLG";
+            const contextualSystemInstruction = `${agent.systemPrompt}\n\n[KONTEKS LMS SAAT INI]\nSiswa sedang membuka materi: "${moduleTitle}". Sesuaikan penjelasan, contoh, atau soal dengan topik modul tersebut jika relevan.`;
+
+            const payload = {
+                systemInstruction: { parts: [{ text: contextualSystemInstruction }] },
+                contents: history
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                removeElement(loadingId);
+
+                const candidate = result.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const aiResponseText = candidate.content.parts[0].text;
+                    history.push({ role: "model", parts: [{ text: aiResponseText }] });
+                    if (currentAgentKey === activeAgentKey) {
+                        appendMessage(aiResponseText, 'model', true);
+                    }
+                } else {
+                    if (currentAgentKey === activeAgentKey) {
+                        appendMessage("Maaf, sistem agen sedang sibuk memproses permintaan. Coba kirim ulang ya!", 'model');
+                    }
+                }
+
+            } catch (error) {
+                removeElement(loadingId);
+                history.pop();
+                if (currentAgentKey === activeAgentKey) {
+                    appendMessage("Terjadi kendala jaringan atau API Key belum dikonfigurasi saat menghubungi server Agen AI. Pastikan koneksimu stabil ya!", 'model');
+                }
+            }
+        }
+
+        document.getElementById('chat-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        function appendMessage(text, sender, isMarkdown = false, saveScroll = true) {
+            const chatContainer = document.getElementById('chat-messages');
+            const agent = aiAgents[currentAgentKey];
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex gap-3 ' + (sender === 'user' ? 'flex-row-reverse' : '');
+
+            const avatar = document.createElement('div');
+            avatar.className = `w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 ${sender === 'user' ? 'bg-slate-200' : agent.avatarBg}`;
+            avatar.innerHTML = sender === 'user' 
+                ? '<i class="fa-solid fa-user text-slate-500 text-sm"></i>' 
+                : `<i class="fa-solid ${agent.icon} text-white text-xs"></i>`;
+
+            const bubble = document.createElement('div');
+            const bubbleBg = sender === 'user' ? 'bg-primary text-white border-transparent rounded-tr-none' : 'bg-white text-slate-700 border-slate-100 rounded-tl-none prose';
+            bubble.className = `p-3 rounded-2xl shadow-sm border text-sm max-w-[85%] ${bubbleBg} overflow-x-hidden`;
+            
+            if (sender === 'user') {
+                bubble.innerText = text;
+            } else {
+                if (isMarkdown && typeof marked !== 'undefined') {
+                    bubble.innerHTML = marked.parse(text);
+                } else {
+                    bubble.innerText = text;
+                }
+            }
+
+            msgDiv.appendChild(avatar);
+            msgDiv.appendChild(bubble);
+            chatContainer.appendChild(msgDiv);
+            if (saveScroll) {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        }
+
+        function appendLoadingIndicator() {
+            const id = 'loading-' + Date.now();
+            const chatContainer = document.getElementById('chat-messages');
+            const agent = aiAgents[currentAgentKey];
+            const msgDiv = document.createElement('div');
+            msgDiv.id = id;
+            msgDiv.className = 'flex gap-3';
+            
+            msgDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full ${agent.avatarBg} flex items-center justify-center shrink-0 mt-1">
+                    <i class="fa-solid ${agent.icon} text-white text-xs"></i>
+                </div>
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-sm flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></div>
+                    <div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                    <div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                </div>
+            `;
+            chatContainer.appendChild(msgDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return id;
+        }
+
+        function removeElement(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // Expose handlers explicitly on window for inline onclick attributes
+        window.toggleSidebar = toggleSidebar;
+        window.toggleChat = toggleChat;
+        window.loadContent = loadContent;
+        window.askAboutCurrentModule = askAboutCurrentModule;
+        window.switchAgent = switchAgent;
+        window.resetCurrentAgent = resetCurrentAgent;
+        window.triggerQuickPrompt = triggerQuickPrompt;
+        window.sendMessage = sendMessage;
+
+        // Initialize default module and AI Agent
+        window.onload = () => {
+            loadContent('algoritma');
+            switchAgent('tutor');
+        };
+    </script>
+</body>
+</html>
